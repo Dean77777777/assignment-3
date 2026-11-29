@@ -61,19 +61,6 @@ app.use(function(err, req, res, next) {
     res.render('error');
 });
 
-app.get('/', async (req, res) => {
-  try {
-    const AssignmentList = await Assignment.find();
-    res.render('assignments', { 
-      title: 'Assignment List',
-      AssignmentList
-    });
-  } catch (err) {
-    console.error(err);
-    res.status(500).send('Server Error');
-  }
-});
-
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
