@@ -1,7 +1,7 @@
 let express = require('express');
 let router = express.Router();
 
-const Assignment = require('../models/assignments');
+const Assignment = require('../models/assignment');
 
 let mongoose = require('mongoose');
 
@@ -10,7 +10,7 @@ router.get('/', async (req, res, next) => {
     try {
         const AssignmentList = await Assignment.find();
 
-        res.render('list', {
+        res.render('assignment/list', {
             title: 'Assignment List',
             assignmentList: AssignmentList
         });
@@ -23,7 +23,7 @@ router.get('/', async (req, res, next) => {
 // Show create page
 router.get('/create', async (req, res, next) => {
     try {
-        res.render('create', {
+        res.render('assignment/create', {
             title: 'Add Assignment'
         });
     } catch (err) {
@@ -59,7 +59,7 @@ router.get('/delete/:id', async (req, res, next) => {
         res.redirect('/assignments');
     } catch (err) {
         console.error(err);
-        res.render('list', {
+        res.render('assignment/list', {
             title: 'Assignments',
             assignmentList: [],
             error: 'Error on server'
@@ -72,7 +72,7 @@ router.get('/edit/:id', async (req, res, next) => {
     try {
         const item = await Assignment.findById(req.params.id);
 
-        res.render('edit', {
+        res.render('assignment/edit', {
             title: 'Edit Assignment',
             item: item
         });
