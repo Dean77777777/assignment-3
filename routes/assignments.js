@@ -10,7 +10,7 @@ router.get('/', async (req, res, next) => {
     try {
         const AssignmentList = await Assignment.find();
 
-        res.render('assignment/list', {
+        res.render('assignment/assignement', {
             title: 'Assignment List',
             assignmentList: AssignmentList
         });
@@ -59,7 +59,7 @@ router.get('/delete/:id', async (req, res, next) => {
         res.redirect('/assignments');
     } catch (err) {
         console.error(err);
-        res.render('assignment/list', {
+        res.render('assignment/assignement', {
             title: 'Assignments',
             assignmentList: [],
             error: 'Error on server'
