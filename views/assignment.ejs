@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+
+<br>
+
+<div class="card bg-dark text-white">
+    <div class="card-body">
+        <h4 class="card-title">Assignment Tracker</h4>
+    </div>
+</div>
+
+<img src="/stylesheets/Images/image.jpg" class="mx-auto d-block">
+
+<a href="/home" class="btn btn-primary me-2 ms-2">
+    Back to Home
+</a>
+
+<a href="/assignments/create" class="btn btn-success" role="button">
+    <i class="fas fa-plus-circle"></i> Add Assignment
+</a>
+
+<div class="text-center">
+    <h1>Assignment List</h1>
+</div>
+
+<div class="container mb-5 pb-5">
+
+    <table class="table table-bordered table-striped table-hover">
+
+        <tr>
+            <th class="text-center">Course Name</th>
+            <th class="text-center">Assignment Title</th>
+            <th class="text-center">Due Date</th>
+            <th class="text-center">Status</th>
+            <th class="text-center">Priority</th>
+            <th class="text-center">Notes</th>
+            <th class="text-center">Edit</th>
+            <th class="text-center">Delete</th>
+        </tr>
+
+        <% for(let count=0; count < Itemlist.length; count++) { %>
+
+        <tr>
+
+            <td><%= Itemlist[count].courseName %></td>
+
+            <td><%= Itemlist[count].assignmentTitle %></td>
+
+            <td>
+                <%= Itemlist[count].dueDate.toISOString().split('T')[0] %>
+            </td>
+
+            <td><%= Itemlist[count].status %></td>
+
+            <td><%= Itemlist[count].priority %></td>
+
+            <td><%= Itemlist[count].notes %></td>
+
+            <td class="text-center">
+                <a href="/assignments/edit/<%= Itemlist[count]._id %>" class="btn btn-primary btn-sm">
+                    <i class="fas fa-pencil-alt"></i> Edit
+                </a>
+            </td>
+
+            <td class="text-center">
+                <a href="/assignments/delete/<%= Itemlist[count]._id %>" class="btn btn-danger btn-sm">
+                    <i class="fas fa-trash-alt"></i> Delete
+                </a>
+            </td>
+
+        </tr>
+
+        <% } %>
+
+    </table>
+
+</div>
+
+<%- include('partials/footer') %>

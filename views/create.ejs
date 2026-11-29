@@ -1,0 +1,92 @@
+<%- include('partials/header') %>
+
+<div class="card bg-dark text-white">
+    <div class="card-body">
+        <h4 class="card-title">Assignment Tracker</h4>
+    </div>
+</div>
+
+<br>
+
+<div class="container mb-5 pb-5">
+    <div class="row mb-4">
+        <div class="offset-md-3 col-md-6 text-center">
+            <img src="/stylesheets/Images/image.jpg" class="mx-auto d-block">
+
+            <a href="/assignments" class="btn btn-primary" role="button">
+                <i class="fas fa-arrow-left"></i> Back to Assignments
+            </a>
+        </div>
+    </div>
+
+    <h1>Add New Assignment</h1>
+
+    <form class="form" method="post">
+
+        <div class="form-group">
+            <label>Course Name</label>
+            <input type="text"
+                   class="form-control"
+                   name="courseName"
+                   placeholder="Enter course name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Assignment Title</label>
+            <input type="text"
+                   class="form-control"
+                   name="assignmentTitle"
+                   placeholder="Enter assignment title"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Due Date</label>
+            <input type="date"
+                   class="form-control"
+                   name="dueDate"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <select class="form-control" name="status" required>
+                <option value="">Select Status</option>
+                <option value="Not Started">Not Started</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Priority</label>
+            <select class="form-control" name="priority" required>
+                <option value="">Select Priority</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Notes</label>
+            <textarea class="form-control"
+                      name="notes"
+                      placeholder="Enter additional notes"></textarea>
+        </div>
+
+        <br>
+
+        <button class="btn btn-success" type="submit">
+            <i class="fas fa-plus-circle"></i> Add Assignment
+        </button>
+
+        <a href="/" class="btn btn-warning">
+            <i class="fas fa-undo"></i> Cancel
+        </a>
+
+    </form>
+</div>
+
+<%- include('partials/footer') %>
