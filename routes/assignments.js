@@ -1,7 +1,7 @@
 let express = require('express');
 let router = express.Router();
 
-const Assignment = require('../models/Assignment');
+const Assignment = require('../models/assignment');
 
 let mongoose = require('mongoose');
 
