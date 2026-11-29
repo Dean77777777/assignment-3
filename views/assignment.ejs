@@ -1,85 +1,64 @@
 <%- include('assignments/header') %>
 
-<br>
-
 <div class="card bg-dark text-white">
-    <div class="card-body">
-        <h4 class="card-title">Assignment Tracker</h4>
-    </div>
+  <div class="card-body">
+    <h4 class="card-title">Assignment Tracker</h4>
+  </div>
 </div>
 
-<br>
+<img src="/stylesheets/Images/image.jpg" class="mx-auto d-block">
 
-<!-- Stacked Action Buttons (One Below the Other) -->
-<div class="ms-2 mb-2">
-    <a href="/home" class="btn btn-primary">
-        Back to Home
-    </a>
-</div>
+<!-- Using me-2 and ms-2 for spacing/formatting of the Home and Add Assignment buttons (Bootstrap) -->
+<a href="/home" class="btn btn-primary me-2 ms-2">Back to Home</a>
+<a href="/assignments/create" class="btn btn-primary" role="button">
+    <i class="fas fa-plus-circle"></i> Add Assignment
+</a>
 
-<div class="ms-2">
-    <a href="/assignments/create" class="btn btn-success" role="button">
-        <i class="fas fa-plus-circle"></i> Add Assignment
-    </a>
-</div>
-
-<br><br>
-
+<!-- Centering the h1 text -->
 <div class="text-center">
     <h1>Assignment List</h1>
 </div>
 
 <div class="container mb-5 pb-5">
-
+    <!-- Using Bootstrap tables, creates a table that populates all of the assignments -->
     <table class="table table-bordered table-striped table-hover">
-
+        <!-- Header Row -->
         <tr>
-            <th class="text-center">Course Name</th>
-            <th class="text-center">Assignment Title</th>
-            <th class="text-center">Due Date</th>
-            <th class="text-center">Status</th>
-            <th class="text-center">Priority</th>
-            <th class="text-center">Notes</th>
-            <th class="text-center">Edit</th>
-            <th class="text-center">Delete</th>
+            <!-- Assignment fields -->
+            <th class="text-center col-2">Course Name</th>
+            <th class="text-center col-2">Assignment Title</th>
+            <th class="text-center col-1">Due Date</th>
+            <th class="text-center col-1">Status</th>
+            <th class="text-center col-1">Priority</th>
+            <th class="text-center col-3">Notes</th>
+            <th class="text-center col-1">Edit</th>
+            <th class="text-center col-1">Delete</th>
         </tr>
 
-        <% for(let count=0; count < Itemlist.length; count++) { %>
-
-        <tr>
-
-            <td><%= Itemlist[count].courseName %></td>
-
-            <td><%= Itemlist[count].assignmentTitle %></td>
-
-            <td>
-                <%= Itemlist[count].dueDate.toISOString().split('T')[0] %>
-            </td>
-
-            <td><%= Itemlist[count].status %></td>
-
-            <td><%= Itemlist[count].priority %></td>
-
-            <td><%= Itemlist[count].notes %></td>
-
-            <td class="text-center">
-                <a href="/assignments/edit/<%= Itemlist[count]._id %>" class="btn btn-primary btn-sm">
-                    <i class="fas fa-pencil-alt"></i> Edit
-                </a>
-            </td>
-
-            <td class="text-center">
-                <a href="/assignments/delete/<%= Itemlist[count]._id %>" class="btn btn-danger btn-sm">
-                    <i class="fas fa-trash-alt"></i> Delete
-                </a>
-            </td>
-
-        </tr>
-
+        <!-- Iterates through the Itemlist and returns the corresponding information for each assignment -->
+        <% for(let count=0; count<Itemlist.length; count++) { %>
+            <tr>
+                <td class="text-center col-2"><%= Itemlist[count].courseName %></td>
+                <td class="text-center col-2"><%= Itemlist[count].assignmentTitle %></td>
+                <!-- date.toISOString().split('T')[0] code adapted from Stack Overflow, see README for details -->
+                <!-- This line converts the date input to a readable format -->
+                <td class="text-center col-1"><%= Itemlist[count].dueDate.toISOString().split('T')[0] %></td>
+                <td class="text-center col-1"><%= Itemlist[count].status %></td>
+                <td class="text-center col-1"><%= Itemlist[count].priority %></td>
+                <td class="text-center col-3"><%= Itemlist[count].notes %></td>
+                <td class="text-center col-1">
+                    <a href="/assignments/edit/<%= Itemlist[count]._id %>" class="btn btn-primary btn-sm">
+                        <i class="fas fa-pencil-alt"></i> Edit
+                    </a>
+                </td>
+                <td class="text-center col-1">
+                    <a href="/assignments/delete/<%= Itemlist[count]._id %>" class="btn btn-danger btn-sm">
+                        <i class="fas fa-trash-alt"></i> Delete
+                    </a>
+                </td>
+            </tr>
         <% } %>
-
     </table>
-
 </div>
 
 <%- include('assignments/footer') %>
