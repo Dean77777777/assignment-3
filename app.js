@@ -1,5 +1,5 @@
 // require .env configuration
-require('./.env').config();
+require('dotenv').config();
 
 const mongoose = require('mongoose');
 
