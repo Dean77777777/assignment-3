@@ -21,7 +21,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
-var assignmentRouter = require('./routes/assignments');
+var userRouter = require('./routes/user');
 
 var app = express();
 
