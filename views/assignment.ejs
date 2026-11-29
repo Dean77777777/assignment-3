@@ -1,76 +1,184 @@
+<!-- Include shared header partial -->
 <%- include('assignments/header') %>
 
-<br>
+<div class="container mt-4 mb-5 pb-5">
 
-<div class="card bg-dark text-white">
-    <div class="card-body">
-        <h4 class="card-title">Assignment Tracker</h4>
+    <!-- Top Dark Card Banner -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="card bg-dark text-white shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-tasks me-2"></i>Assignment Tracker
+                    </h4>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <!-- Action Buttons Row -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <a href="/home" class="btn btn-primary me-2">
+                <i class="fas fa-home me-1"></i> Back to Home
+            </a>
+            <a href="/assignments/create" class="btn btn-success" role="button">
+                <i class="fas fa-plus-circle me-1"></i> Add Assignment
+            </a>
+        </div>
+    </div>
+
+    <!-- Centered Page Heading -->
+    <div class="row mb-3">
+        <div class="col-12 text-center">
+            <h1 class="fw-bold">Assignment List</h1>
+        </div>
+    </div>
+
+    <!-- Search & Priority Filter Row (JavaScript) -->
+    <div class="row g-2 mb-3">
+        <div class="col-md-8">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search by course name or assignment title...">
+        </div>
+        <div class="col-md-4">
+            <select id="priorityFilter" class="form-select form-control">
+                <option value="all">Filter by Priority: All</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Assignments Table Row -->
+    <div class="row">
+        <div class="col-12">
+            <div class="table-responsive shadow-sm">
+                <table class="table table-bordered table-striped table-hover align-middle mb-0" id="assignmentsTable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-center">Course Name</th>
+                            <th class="text-center">Assignment Title</th>
+                            <th class="text-center">Due Date</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Priority</th>
+                            <th class="text-center">Notes</th>
+                            <th class="text-center">Edit</th>
+                            <th class="text-center">Delete</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="assignmentsBody">
+                        <% if (Itemlist && Itemlist.length > 0) { %>
+                            <% for (let count = 0; count < Itemlist.length; count++) { %>
+                                <%
+                                    // Choose badge color based on priority
+                                    const priority = (Itemlist[count].priority || '').toLowerCase();
+                                    let priorityBadge = 'bg-secondary';
+                                    if (priority === 'high') priorityBadge = 'bg-danger';
+                                    else if (priority === 'medium') priorityBadge = 'bg-warning text-dark';
+                                    else if (priority === 'low') priorityBadge = 'bg-success';
+
+                                    // Choose badge color based on status
+                                    const status = (Itemlist[count].status || '').toLowerCase();
+                                    let statusBadge = 'bg-secondary';
+                                    if (status.includes('complete') || status.includes('done')) statusBadge = 'bg-success';
+                                    else if (status.includes('progress')) statusBadge = 'bg-primary';
+                                    else statusBadge = 'bg-info text-dark';
+                                %>
+
+                                <tr class="assignment-row"
+                                    data-course="<%= (Itemlist[count].courseName || '').toLowerCase() %>"
+                                    data-title="<%= (Itemlist[count].assignmentTitle || '').toLowerCase() %>"
+                                    data-priority="<%= priority %>">
+
+                                    <td class="fw-semibold"><%= Itemlist[count].courseName %></td>
+
+                                    <td><%= Itemlist[count].assignmentTitle %></td>
+
+                                    <td class="text-center text-nowrap">
+                                        <%= Itemlist[count].dueDate ? Itemlist[count].dueDate.toISOString().split('T')[0] : '' %>
+                                    </td>
+
+                                    <td class="text-center">
+                                        <span class="badge <%= statusBadge %>"><%= Itemlist[count].status %></span>
+                                    </td>
+
+                                    <td class="text-center">
+                                        <span class="badge <%= priorityBadge %>"><%= Itemlist[count].priority %></span>
+                                    </td>
+
+                                    <td><%= Itemlist[count].notes %></td>
+
+                                    <td class="text-center text-nowrap">
+                                        <a href="/assignments/edit/<%= Itemlist[count]._id %>" class="btn btn-primary btn-sm">
+                                            <i class="fas fa-pencil-alt"></i> Edit
+                                        </a>
+                                    </td>
+
+                                    <td class="text-center text-nowrap">
+                                        <a href="/assignments/delete/<%= Itemlist[count]._id %>"
+                                           class="btn btn-danger btn-sm delete-link"
+                                           data-title="<%= Itemlist[count].assignmentTitle %>">
+                                            <i class="fas fa-trash-alt"></i> Delete
+                                        </a>
+                                    </td>
+
+                                </tr>
+                            <% } %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    No assignments yet. Click <strong>Add Assignment</strong> to create one.
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
 </div>
 
-<a href="/home" class="btn btn-primary me-2 ms-2">
-    Back to Home
-</a>
+<!-- JavaScript for Live Search, Priority Filter, and Delete Confirmation -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const searchInput = document.getElementById('searchInput');
+        const priorityFilter = document.getElementById('priorityFilter');
+        const rows = document.querySelectorAll('.assignment-row');
 
-<a href="/assignments/create" class="btn btn-success" role="button">
-    <i class="fas fa-plus-circle"></i> Add Assignment
-</a>
+        // Filter table rows by search text and priority
+        function filterTable() {
+            const searchText = searchInput.value.trim().toLowerCase();
+            const selectedPriority = priorityFilter.value;
 
-<div class="text-center">
-    <h1>Assignment List</h1>
-</div>
+            rows.forEach((row) => {
+                const course = row.dataset.course;
+                const title = row.dataset.title;
+                const priority = row.dataset.priority;
 
-<div class="container mb-5 pb-5">
+                const matchesText = course.includes(searchText) || title.includes(searchText);
+                const matchesPriority = selectedPriority === 'all' || priority === selectedPriority;
 
-    <table class="table table-bordered table-striped table-hover">
+                row.style.display = (matchesText && matchesPriority) ? '' : 'none';
+            });
+        }
 
-        <tr>
-            <th class="text-center">Course Name</th>
-            <th class="text-center">Assignment Title</th>
-            <th class="text-center">Due Date</th>
-            <th class="text-center">Status</th>
-            <th class="text-center">Priority</th>
-            <th class="text-center">Notes</th>
-            <th class="text-center">Edit</th>
-            <th class="text-center">Delete</th>
-        </tr>
+        searchInput.addEventListener('input', filterTable);
+        priorityFilter.addEventListener('change', filterTable);
 
-        <% for(let count=0; count < Itemlist.length; count++) { %>
+        // Confirm before deleting an assignment
+        document.querySelectorAll('.delete-link').forEach((link) => {
+            link.addEventListener('click', (event) => {
+                const title = link.dataset.title || 'this assignment';
+                if (!confirm(`Are you sure you want to delete "${title}"?`)) {
+                    event.preventDefault();
+                }
+            });
+        });
+    });
+</script>
 
-        <tr>
-
-            <td><%= Itemlist[count].courseName %></td>
-
-            <td><%= Itemlist[count].assignmentTitle %></td>
-
-            <td>
-                <%= Itemlist[count].dueDate.toISOString().split('T')[0] %>
-            </td>
-
-            <td><%= Itemlist[count].status %></td>
-
-            <td><%= Itemlist[count].priority %></td>
-
-            <td><%= Itemlist[count].notes %></td>
-
-            <td class="text-center">
-                <a href="/assignments/edit/<%= Itemlist[count]._id %>" class="btn btn-primary btn-sm">
-                    <i class="fas fa-pencil-alt"></i> Edit
-                </a>
-            </td>
-
-            <td class="text-center">
-                <a href="/assignments/delete/<%= Itemlist[count]._id %>" class="btn btn-danger btn-sm">
-                    <i class="fas fa-trash-alt"></i> Delete
-                </a>
-            </td>
-
-        </tr>
-
-        <% } %>
-
-    </table>
-
-</div>
-
+<!-- Include shared footer partial -->
 <%- include('assignments/footer') %>
