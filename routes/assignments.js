@@ -1,7 +1,7 @@
 let express = require('express');
 let router = express.Router();
 
-let Assignment = require('../models/assignment');
+const Assignment = require('../models/Assignment');
 
 let mongoose = require('mongoose');
 
@@ -13,7 +13,7 @@ router.get('/', async (req, res, next) => {
 
         res.render('list', {
             title: 'Assignment List',
-            Itemlist: AssignmentList
+            assignmentList: AssignmentList
         });
 
     } catch (err) {
@@ -70,7 +70,7 @@ router.get('/delete/:id', async (req, res, next) => {
 
         res.render('list', {
             title: 'Assignments',
-            Itemlist: [],
+            assignmentList: [],
             error: 'Error on server'
         });
 
