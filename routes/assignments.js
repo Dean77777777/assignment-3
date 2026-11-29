@@ -10,10 +10,11 @@ router.get('/', async (req, res, next) => {
     try {
         const AssignmentList = await Assignment.find();
 
-        res.render('assignment', {
-            title: 'Assignment List',
-            assignmentList: AssignmentList
-        });
+       res.render('assignment', {
+    title: 'Assignment List',
+    Itemlist: AssignmentList
+});
+        
     } catch (err) {
         console.log(err);
         next(err);
