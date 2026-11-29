@@ -8,9 +8,9 @@ router.get('/', async (req, res) => {
 
     const AssignmentList = await Assignment.find();
 
-    res.render('assignments/list', {
+    res.render('assignments/index', {
         title: 'Assignment List',
-        AssignmentList
+        AssignmentList: assignments
     });
 
 });
