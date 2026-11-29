@@ -61,7 +61,7 @@ app.use(function(err, req, res, next) {
     res.render('error');
 });
 
-router.get('/', async (req, res) => {
+app.get('/', async (req, res) => {
   try {
     const AssignmentList = await Assignment.find();
     res.render('assignments', { 
