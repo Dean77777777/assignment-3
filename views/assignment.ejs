@@ -1,64 +1,80 @@
-<%- include('assignments/header') %>
+<%- include('assignment/header') %>
 
-<div class="card bg-dark text-white">
-  <div class="card-body">
-    <h4 class="card-title">Assignment Tracker</h4>
-  </div>
-</div>
+<div class="container mb-5 pb-5"> <!-- Adds margins and padding to the bottom of the container div, Bootstrap styling -->
+    <div class="row mb-4">
+        <div class="offset-md-3 col-md-6 text-center">
+            <img src="/stylesheets/Images/image.jpg" class="mx-auto d-block">
+            <a href="/assignments" class="btn btn-primary" role="button">
+                <i class="fas fa-arrow-left"></i> Back to Assignments
+            </a>
+        </div>
+    </div>
 
-<img src="/stylesheets/Images/image.jpg" class="mx-auto d-block">
+    <div class="row">
+        <div class="offset-md-3 col-md-6">
+            <h1>Add An Assignment</h1>
 
-<!-- Using me-2 and ms-2 for spacing/formatting of the Home and Add Assignment buttons (Bootstrap) -->
-<a href="/home" class="btn btn-primary me-2 ms-2">Back to Home</a>
-<a href="/assignments/create" class="btn btn-primary" role="button">
-    <i class="fas fa-plus-circle"></i> Add Assignment
-</a>
+            <form class="form" method="post"> <!-- Creating the form that will be used to add new assignments -->
+                <div class="form-group mb-3">
+                    <label for="courseName">Course Name</label>
+                    <input type="text" class="form-control" id="courseName"
+                           placeholder="Enter the course name"
+                           name="courseName" required>
+                </div>
 
-<!-- Centering the h1 text -->
-<div class="text-center">
-    <h1>Assignment List</h1>
-</div>
+                <div class="form-group mb-3">
+                    <label for="assignmentTitle">Assignment Title</label>
+                    <input type="text" class="form-control" id="assignmentTitle"
+                           placeholder="Enter the assignment title"
+                           name="assignmentTitle" required>
+                </div>
 
-<div class="container mb-5 pb-5">
-    <!-- Using Bootstrap tables, creates a table that populates all of the assignments -->
-    <table class="table table-bordered table-striped table-hover">
-        <!-- Header Row -->
-        <tr>
-            <!-- Assignment fields -->
-            <th class="text-center col-2">Course Name</th>
-            <th class="text-center col-2">Assignment Title</th>
-            <th class="text-center col-1">Due Date</th>
-            <th class="text-center col-1">Status</th>
-            <th class="text-center col-1">Priority</th>
-            <th class="text-center col-3">Notes</th>
-            <th class="text-center col-1">Edit</th>
-            <th class="text-center col-1">Delete</th>
-        </tr>
+                <div class="form-group mb-3">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" class="form-control" id="dueDate"
+                           name="dueDate" required>
+                </div>
 
-        <!-- Iterates through the Itemlist and returns the corresponding information for each assignment -->
-        <% for(let count=0; count<Itemlist.length; count++) { %>
-            <tr>
-                <td class="text-center col-2"><%= Itemlist[count].courseName %></td>
-                <td class="text-center col-2"><%= Itemlist[count].assignmentTitle %></td>
-                <!-- date.toISOString().split('T')[0] code adapted from Stack Overflow, see README for details -->
-                <!-- This line converts the date input to a readable format -->
-                <td class="text-center col-1"><%= Itemlist[count].dueDate.toISOString().split('T')[0] %></td>
-                <td class="text-center col-1"><%= Itemlist[count].status %></td>
-                <td class="text-center col-1"><%= Itemlist[count].priority %></td>
-                <td class="text-center col-3"><%= Itemlist[count].notes %></td>
-                <td class="text-center col-1">
-                    <a href="/assignments/edit/<%= Itemlist[count]._id %>" class="btn btn-primary btn-sm">
-                        <i class="fas fa-pencil-alt"></i> Edit
+                <div class="form-group mb-3">
+                    <label for="status">Status</label>
+                    <select class="form-control form-select" id="status" name="status" required>
+                        <option value="Not Started">Not Started</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="priority">Priority</label>
+                    <select class="form-control form-select" id="priority" name="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="notes">Notes</label>
+                    <textarea class="form-control" id="notes"
+                              placeholder="Enter any notes or details"
+                              name="notes"></textarea>
+                </div>
+
+                <!-- Submit and Cancel buttons (stacked vertically) -->
+                <div class="mb-2">
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fas fa-edit"></i> Submit
+                    </button>
+                </div>
+
+                <div>
+                    <a href="/assignments" class="btn btn-warning">
+                        <i class="fas fa-undo"></i> Cancel
                     </a>
-                </td>
-                <td class="text-center col-1">
-                    <a href="/assignments/delete/<%= Itemlist[count]._id %>" class="btn btn-danger btn-sm">
-                        <i class="fas fa-trash-alt"></i> Delete
-                    </a>
-                </td>
-            </tr>
-        <% } %>
-    </table>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
 
-<%- include('assignments/footer') %>
+<%- include('assignment/footer') %>
