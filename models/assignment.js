@@ -1,18 +1,31 @@
-// lets the app know we are working with mongoose
-const { default: mongoose } = require("mongoose");
+const mongoose = require('mongoose');
 
-let assignmentModel = mongoose.Schema(
-{
-    courseName: String,
-    assignmentTitle: String,
-    dueDate: Date,
-    status: String,
-    priority: String,
-    notes: String
-},
-{
-    collection: "assignments"
+const assignmentSchema = new mongoose.Schema({
+    courseName: {
+        type: String,
+        required: true
+    },
+    assignmentTitle: {
+        type: String,
+        required: true
+    },
+    dueDate: {
+        type: Date,
+        required: true
+    },
+    status: {
+        type: String,
+        required: true
+    },
+    priority: {
+        type: String,
+        required: true
+    },
+    notes: {
+        type: String,
+        required: false,
+        default: ''
+    }
 });
 
-// other files can access this file
-module.exports = mongoose.model('Assignment', assignmentModel);
+module.exports = mongoose.model('Assignment', assignmentSchema);
