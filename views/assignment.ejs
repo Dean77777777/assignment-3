@@ -8,6 +8,16 @@
     </div>
 </div>
 
+<script>
+    // Check if the URL has ?deleted=true after deleting an assignment
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('deleted') === 'true') {
+        alert('Assignment deleted successfully!');
+        // Clean the URL so refreshing the page does not trigger the pop-up again
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+</script>
+
 <a href="/home" class="btn btn-primary me-2 ms-2">
     Back to Home
 </a>
