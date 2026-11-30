@@ -68,6 +68,19 @@ router.get('/delete/:id', async (req, res, next) => {
     }
 });
 
+// GET Route to perform Deletion - DELETE Operation
+router.get('/delete/:id', async (req, res, next) => {
+    try {
+        let id = req.params.id;
+        await Assignment.deleteOne({ _id: id });
+        // Redirect back to the assignment list with a deleted flag
+        res.redirect('/assignments?deleted=true');
+    } catch (err) {
+        console.error(err);
+        res.render('error', { message: 'Error deleting assignment', error: err });
+    }
+});
+
 // Edit page
 router.get('/edit/:id', async (req, res, next) => {
     try {
