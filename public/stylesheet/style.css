@@ -1,1 +1,13 @@
+/* Change the entire page background color and center text */
+body {
+    background-color: #e9f2f9; 
+    text-align: center;
+    min-height: 100vh;
+}
 
+/* Keep table cells centered nicely as well */
+table th,
+table td {
+    text-align: center;
+    vertical-align: middle;
+}
