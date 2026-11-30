@@ -57,7 +57,7 @@ router.get('/delete/:id', async (req, res, next) => {
     try {
         let id = req.params.id;
         await Assignment.deleteOne({ _id: id });
-        res.redirect('/assignments');
+        res.redirect('/assignments?deleted=true');
     } catch (err) {
         console.error(err);
         res.render('assignment', {
